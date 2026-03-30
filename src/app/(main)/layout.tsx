@@ -1,8 +1,10 @@
-import { Facebook, GraduationCap, ShieldCheck, Twitter } from "lucide-react";
+import { Facebook, GraduationCap, Menu, ShieldCheck, Twitter } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { UserMenu } from "@/components/layout/user-menu";
 import { UserMenuIdentity } from "@/components/layout/user-menu-identity";
+import { SignOutButton } from "@/features/auth/components/sign-out-button";
+import { getSession } from "@/features/auth/server/utils";
 
 export default function RootLayout({
   children,
@@ -21,18 +23,10 @@ export default function RootLayout({
               LMS ACADEMY
             </span>
           </Link>
-          <UserMenu>
-            <Suspense
-              fallback={
-                <>
-                  <div className="hidden h-9 w-36 rounded-lg bg-[var(--admin-border)]/70 lg:block" />
-                  <div className="h-9 w-9 rounded-full bg-[var(--admin-border)]" />
-                </>
-              }
-            >
-              <UserMenuIdentity />
-            </Suspense>
-          </UserMenu>
+
+          <Suspense fallback={<HeaderAuthActionsFallback />}>
+            <HeaderAuthActions />
+          </Suspense>
         </div>
       </header>
 
@@ -74,6 +68,88 @@ export default function RootLayout({
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+async function HeaderAuthActions() {
+  const session = await getSession();
+  const isAuthenticated = Boolean(session);
+
+  return (
+    <div className="flex items-center gap-3">
+      {isAuthenticated ? (
+        <div className="hidden md:block">
+          <UserMenu>
+            <Suspense
+              fallback={
+                <>
+                  <div className="hidden h-9 w-36 rounded-lg bg-[var(--admin-border)]/70 lg:block" />
+                  <div className="h-9 w-9 rounded-full bg-[var(--admin-border)]" />
+                </>
+              }
+            >
+              <UserMenuIdentity />
+            </Suspense>
+          </UserMenu>
+        </div>
+      ) : (
+        <div className="hidden items-center gap-3 md:flex">
+          <Link
+            href="/sign-in"
+            className="text-base font-medium text-[var(--admin-text-muted)] transition-colors hover:text-[var(--admin-primary)]"
+          >
+            Sign In
+          </Link>
+          <Link
+            href="/sign-up"
+            className="inline-flex h-10 items-center justify-center rounded-full border border-[var(--admin-primary)] px-6 text-base font-semibold text-[var(--admin-primary)] transition-colors hover:bg-[var(--admin-primary)] hover:text-white"
+          >
+            Sign Up
+          </Link>
+        </div>
+      )}
+
+      <details className="group relative md:hidden">
+        <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-[var(--admin-border)] text-[var(--admin-text-main)] transition-colors hover:bg-black/5">
+          <Menu className="h-5 w-5" />
+        </summary>
+        <div className="absolute top-12 right-0 z-40 w-44 rounded-xl border border-[var(--admin-border)] bg-white p-2 shadow-lg">
+          {isAuthenticated ? (
+            <SignOutButton
+              variant="ghost"
+              className="w-full justify-start text-red-600 hover:bg-red-50 hover:text-red-700"
+            />
+          ) : (
+            <div className="flex flex-col gap-1">
+              <Link
+                href="/sign-in"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--admin-text-main)] transition-colors hover:bg-black/5"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/sign-up"
+                className="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--admin-primary)] transition-colors hover:bg-[var(--admin-primary)]/10"
+              >
+                Sign Up
+              </Link>
+            </div>
+          )}
+        </div>
+      </details>
+    </div>
+  );
+}
+
+function HeaderAuthActionsFallback() {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden h-9 w-36 rounded-lg bg-[var(--admin-border)]/70 lg:block" />
+        <div className="h-9 w-9 rounded-full bg-[var(--admin-border)]" />
+      </div>
+      <div className="h-10 w-10 rounded-lg border border-[var(--admin-border)] md:hidden" />
     </div>
   );
 }

@@ -8,7 +8,21 @@ import { TeacherClassOverviewFetched } from "@/features/classes/components/teach
 
 export default function TeacherClassOverviewPage(props: { params: Promise<{ classId: string }> }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-7xl px-4 pt-28 pb-16">Loading class...</div>}>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-7xl animate-pulse space-y-4 px-4 pt-28 pb-16">
+          <div className="h-5 w-40 rounded-md bg-gray-200 dark:bg-zinc-800" />
+          <div className="h-9 w-64 rounded-md bg-gray-200 dark:bg-zinc-800" />
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+            <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+            <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+          </div>
+          <div className="h-10 w-full rounded-xl bg-gray-200 dark:bg-zinc-800" />
+          <div className="h-36 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+        </div>
+      }
+    >
       <TeacherClassOverviewContent params={props.params} />
     </Suspense>
   );
@@ -37,7 +51,9 @@ async function TeacherClassOverviewContent(props: { params: Promise<{ classId: s
         </Button>
       }
     >
-      <Suspense fallback={<div>Loading class details...</div>}>
+      <Suspense
+        fallback={<div className="h-36 animate-pulse rounded-2xl bg-gray-200 dark:bg-zinc-800" />}
+      >
         <TeacherClassOverviewFetched classId={classId} />
       </Suspense>
     </PageShell>

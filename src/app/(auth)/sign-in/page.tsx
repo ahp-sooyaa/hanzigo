@@ -10,7 +10,15 @@ export default function SignInPage() {
           <h1 className="text-3xl font-bold">Sign In</h1>
           <p className="text-gray-500">Enter your credentials to access your account</p>
         </div>
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense
+          fallback={
+            <div className="animate-pulse space-y-3">
+              <div className="h-10 rounded-md bg-gray-200" />
+              <div className="h-10 rounded-md bg-gray-200" />
+              <div className="h-10 rounded-md bg-gray-200" />
+            </div>
+          }
+        >
           <SignInForm />
         </Suspense>
         <div className="text-center text-sm text-gray-500">

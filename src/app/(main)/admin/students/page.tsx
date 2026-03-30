@@ -25,14 +25,26 @@ export default async function AdminStudentsPage(props: {
       ]}
       tabs={<AdminTabs activeTab="students" />}
       action={
-        <Suspense fallback={<div className="h-11 w-36 animate-pulse rounded-xl bg-muted" />}>
+        <Suspense
+          fallback={
+            <div className="h-11 w-36 animate-pulse rounded-xl bg-gray-200 dark:bg-zinc-800" />
+          }
+        >
           <IfPermitted resource="student" action="create">
             <CreateStudentDialog />
           </IfPermitted>
         </Suspense>
       }
     >
-      <Suspense fallback={<div>Loading students...</div>}>
+      <Suspense
+        fallback={
+          <div className="animate-pulse space-y-3">
+            <div className="h-16 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+            <div className="h-16 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+            <div className="h-16 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+          </div>
+        }
+      >
         <StudentTable searchParams={props.searchParams} />
       </Suspense>
     </PageShell>

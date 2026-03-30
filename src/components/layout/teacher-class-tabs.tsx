@@ -1,8 +1,8 @@
-import { BookOpen, LayoutDashboard } from "lucide-react";
+import { BookOpen, CalendarCheck2, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export type TeacherClassTabKey = "overview" | "materials";
+export type TeacherClassTabKey = "overview" | "materials" | "attendance";
 
 interface TeacherClassTabsProps {
   classId: string;
@@ -21,6 +21,12 @@ const tabs = [
     label: "Materials",
     icon: BookOpen,
     getHref: (classId: string) => `/teacher/classes/${classId}/materials`,
+  },
+  {
+    key: "attendance",
+    label: "Attendance",
+    icon: CalendarCheck2,
+    getHref: (classId: string) => `/teacher/classes/${classId}/attendance`,
   },
 ] as const;
 
