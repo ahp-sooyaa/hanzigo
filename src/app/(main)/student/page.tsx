@@ -25,8 +25,10 @@ export default function StudentDashboardPage() {
           </div>
           <Suspense
             fallback={
-              <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-sm text-muted-foreground">
-                Loading classes...
+              <div className="animate-pulse space-y-3 rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8">
+                <div className="h-5 w-40 rounded-md bg-gray-200 dark:bg-zinc-800" />
+                <div className="h-4 w-full rounded-md bg-gray-200 dark:bg-zinc-800" />
+                <div className="h-4 w-2/3 rounded-md bg-gray-200 dark:bg-zinc-800" />
               </div>
             }
           >

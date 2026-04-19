@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 
@@ -32,8 +33,12 @@ export function SignOutButton({
       await authClient.signOut({
         fetchOptions: {
           onSuccess: () => {
-            router.replace("/sign-in?clear=1");
+            toast.success("Signed out successfully.", { id: "auth-status" });
+            router.replace("/sign-in");
             router.refresh();
+          },
+          onError: () => {
+            toast.error("Failed to sign out.", { id: "auth-status" });
           },
         },
       });

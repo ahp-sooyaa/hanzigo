@@ -23,13 +23,15 @@ const routePermissions: Record<string, { resource: string; action: string }[]> =
 };
 
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
 
   // Single session fetch
   const session = await auth.api.getSession({ headers: request.headers });
 
   if (!session) {
-    return NextResponse.redirect(new URL("/sign-in", request.url));
+    const signInUrl = new URL("/sign-in", request.url);
+    signInUrl.searchParams.set("next", `${pathname}${search}`);
+    return NextResponse.redirect(signInUrl);
   }
 
   const sortedRouteRoles = Object.entries(routeRoles).sort(([a], [b]) => b.length - a.length);

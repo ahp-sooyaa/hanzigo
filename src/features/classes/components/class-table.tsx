@@ -127,7 +127,9 @@ export async function ClassTable({ searchParams }: ClassTableProps) {
                   </TableCell>
                   <TableCell className="px-6 py-4 text-right">
                     <div className="flex justify-end gap-2">
-                      <Suspense fallback={<div>Loading...</div>}>
+                      <Suspense
+                        fallback={<div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />}
+                      >
                         <IfPermitted resource="class" action="update">
                           <EditClassDialog
                             classRecord={classRecord}
@@ -135,7 +137,9 @@ export async function ClassTable({ searchParams }: ClassTableProps) {
                           />
                         </IfPermitted>
                       </Suspense>
-                      <Suspense fallback={<div>Loading...</div>}>
+                      <Suspense
+                        fallback={<div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />}
+                      >
                         <IfPermitted resource="class" action="delete">
                           <DeleteClassAlert classRecord={classRecord} />
                         </IfPermitted>

@@ -13,6 +13,7 @@ export function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null);
+  const hasSubmittedRef = useRef(false);
   const roleRedirects: Record<string, string> = {
     admin: "/admin",
     teacher: "/teacher",
@@ -23,13 +24,21 @@ export function SignInForm() {
     formRef.current?.reset();
   }, [searchParams]);
 
+  const nextPath = searchParams.get("next");
+  const redirectPath =
+    nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : null;
+
   const { execute, isExecuting } = useAction(signInAction, {
     onSuccess: ({ data }) => {
+      if (!hasSubmittedRef.current) return;
+      hasSubmittedRef.current = false;
       formRef.current?.reset();
-      toast.success("Signed in successfully!");
-      router.push(roleRedirects[data.role ?? ""] || "/");
+      toast.success("Signed in successfully!", { id: "auth-status" });
+      router.push(redirectPath || roleRedirects[data.role ?? ""] || "/");
     },
     onError: ({ error }) => {
+      if (!hasSubmittedRef.current) return;
+      hasSubmittedRef.current = false;
       toast.error(error.serverError || "Invalid credentials");
     },
   });
@@ -40,6 +49,7 @@ export function SignInForm() {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
 
+    hasSubmittedRef.current = true;
     execute({ email, password });
   }
 

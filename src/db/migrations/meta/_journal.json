@@ -29,6 +29,13 @@
       "when": 1773712786614,
       "tag": "0003_groovy_gateway",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1774081112290,
+      "tag": "0004_slippery_spot",
+      "breakpoints": true
     }
   ]
 }

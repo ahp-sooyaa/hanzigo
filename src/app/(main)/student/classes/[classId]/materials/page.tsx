@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageShell } from "@/components/layout/page-shell";
 import { StudentClassTabs } from "@/components/layout/student-class-tabs";
-import { Button } from "@/components/ui/button";
 import { getSession } from "@/features/auth/server/utils";
 import { getStudentEnrolledClassById } from "@/features/enrollments/server/dal";
 import { StudentMaterialList } from "@/features/materials/components/student-material-list";
@@ -17,11 +16,26 @@ interface StudentClassMaterialsPageProps {
 
 export default function StudentClassMaterialsPage(props: StudentClassMaterialsPageProps) {
   return (
-    <Suspense
-      fallback={<div className="mx-auto max-w-7xl px-4 pt-28 pb-16">Loading materials...</div>}
-    >
+    <Suspense fallback={<MaterialsPageSkeleton />}>
       <StudentClassMaterialsContent params={props.params} searchParams={props.searchParams} />
     </Suspense>
+  );
+}
+
+function MaterialsPageSkeleton() {
+  return (
+    <div className="mx-auto max-w-7xl animate-pulse space-y-4 px-4 pt-28 pb-16">
+      <div className="h-5 w-40 rounded-md bg-gray-200 dark:bg-zinc-800" />
+      <div className="h-9 w-64 rounded-md bg-gray-200 dark:bg-zinc-800" />
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+        <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+        <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+      </div>
+      <div className="h-10 w-full rounded-xl bg-gray-200 dark:bg-zinc-800" />
+      <div className="h-24 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+      <div className="h-24 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+    </div>
   );
 }
 
@@ -50,14 +64,15 @@ async function StudentClassMaterialsContent(props: StudentClassMaterialsPageProp
         { icon: Video, label: "Instructor Workspace" },
       ]}
       tabs={<StudentClassTabs params={props.params} activeTab="materials" />}
-      action={
-        <Button type="button">
-          <Video className="h-4 w-4" />
-          Join Live Class
-        </Button>
-      }
     >
-      <Suspense fallback={<div>Loading materials...</div>}>
+      <Suspense
+        fallback={
+          <div className="animate-pulse space-y-3">
+            <div className="h-24 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+            <div className="h-24 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+          </div>
+        }
+      >
         <StudentMaterialList materials={materials} query={query} />
       </Suspense>
     </PageShell>
