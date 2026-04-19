@@ -18,11 +18,26 @@ interface TeacherClassMaterialsPageProps {
 
 export default function TeacherClassMaterialsPage(props: TeacherClassMaterialsPageProps) {
   return (
-    <Suspense
-      fallback={<div className="mx-auto max-w-7xl px-4 pt-28 pb-16">Loading materials...</div>}
-    >
+    <Suspense fallback={<MaterialsPageSkeleton />}>
       <TeacherClassMaterialsContent params={props.params} searchParams={props.searchParams} />
     </Suspense>
+  );
+}
+
+function MaterialsPageSkeleton() {
+  return (
+    <div className="mx-auto max-w-7xl animate-pulse space-y-4 px-4 pt-28 pb-16">
+      <div className="h-5 w-40 rounded-md bg-gray-200 dark:bg-zinc-800" />
+      <div className="h-9 w-64 rounded-md bg-gray-200 dark:bg-zinc-800" />
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+        <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+        <div className="h-14 rounded-xl bg-gray-200 dark:bg-zinc-800" />
+      </div>
+      <div className="h-10 w-full rounded-xl bg-gray-200 dark:bg-zinc-800" />
+      <div className="h-24 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+      <div className="h-24 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+    </div>
   );
 }
 
@@ -58,7 +73,14 @@ async function TeacherClassMaterialsContent(props: TeacherClassMaterialsPageProp
         </IfPermitted>
       }
     >
-      <Suspense fallback={<div>Loading materials...</div>}>
+      <Suspense
+        fallback={
+          <div className="animate-pulse space-y-3">
+            <div className="h-24 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+            <div className="h-24 rounded-2xl bg-gray-200 dark:bg-zinc-800" />
+          </div>
+        }
+      >
         <TeacherMaterialList materials={materials} query={query} />
       </Suspense>
     </PageShell>

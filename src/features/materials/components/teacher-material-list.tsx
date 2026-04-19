@@ -159,12 +159,16 @@ export function TeacherMaterialList({ materials, query }: MaterialListProps) {
                           </Button>
                         ))}
 
-                      <Suspense fallback={<div>Loading...</div>}>
+                      <Suspense
+                        fallback={<div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />}
+                      >
                         <IfPermitted resource="material" action="update">
                           <EditMaterialDialog material={material} />
                         </IfPermitted>
                       </Suspense>
-                      <Suspense fallback={<div>Loading...</div>}>
+                      <Suspense
+                        fallback={<div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />}
+                      >
                         <IfPermitted resource="material" action="delete">
                           <DeleteMaterialAlert material={material} />
                         </IfPermitted>

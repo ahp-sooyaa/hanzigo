@@ -8,6 +8,9 @@ const statement = {
   class: ["create", "read", "update", "delete"],
   enrollment: ["create", "read", "update", "delete"],
   material: ["create", "read", "update", "delete"],
+  attendanceSession: ["create", "read", "update", "delete"],
+  attendanceQr: ["create", "read", "update", "delete"],
+  attendanceRecord: ["create", "read", "update", "delete"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -18,6 +21,9 @@ export const admin = ac.newRole({
   class: ["create", "read", "update", "delete"],
   enrollment: ["create", "read", "update", "delete"],
   material: ["create", "read", "update", "delete"],
+  attendanceSession: ["create", "read", "update", "delete"],
+  attendanceQr: ["create", "read", "update", "delete"],
+  attendanceRecord: ["create", "read", "update", "delete"],
   ...adminAc.statements,
 });
 
@@ -27,11 +33,17 @@ export const teacher = ac.newRole({
   class: ["read"],
   student: ["read"],
   material: ["create", "read", "update", "delete"],
+  attendanceSession: ["create", "read", "update"],
+  attendanceQr: ["create", "read", "update"],
+  attendanceRecord: ["create", "read", "update"],
 });
 
 export const student = ac.newRole({
   class: ["read"],
   material: ["read"],
+  attendanceSession: ["read"],
+  attendanceQr: ["read"],
+  attendanceRecord: ["create", "read"],
 });
 
 export const roles = {

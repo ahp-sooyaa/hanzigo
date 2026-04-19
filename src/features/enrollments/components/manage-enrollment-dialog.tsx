@@ -23,7 +23,15 @@ export function ManageEnrollmentDialog({ children }: ManageEnrollmentDialogProps
         </Button>
       </DialogTrigger>
       {open && (
-        <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading...</div>}>
+        <Suspense
+          fallback={
+            <div className="animate-pulse space-y-3 p-4">
+              <div className="h-5 w-40 rounded-md bg-gray-200 dark:bg-zinc-800" />
+              <div className="h-10 w-full rounded-md bg-gray-200 dark:bg-zinc-800" />
+              <div className="h-10 w-full rounded-md bg-gray-200 dark:bg-zinc-800" />
+            </div>
+          }
+        >
           {children}
         </Suspense>
       )}

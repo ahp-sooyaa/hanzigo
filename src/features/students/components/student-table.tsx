@@ -1,12 +1,10 @@
 import { format } from "date-fns";
-import { Download } from "lucide-react";
 import { Suspense } from "react";
 import { DeleteStudentAlert } from "./delete-student-alert";
 import { EditStudentDialog } from "./edit-student-dialog";
 import { DataEmptyState, DataListShell, DataTableCard } from "@/components/layout/data-list";
 import { TableSearchFilterSortBar } from "@/components/layout/table-search-filter-sort-bar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -77,10 +75,6 @@ export async function StudentTable({ searchParams }: StudentTableProps) {
             filterLabel="Student status"
             filterOptions={[...STUDENT_FILTER_OPTIONS]}
           />
-          <Button type="button" variant="outline" size="sm">
-            <Download className="h-4 w-4" />
-            Export
-          </Button>
         </div>
       }
     >
@@ -135,12 +129,16 @@ export async function StudentTable({ searchParams }: StudentTableProps) {
                       <ManageEnrollmentDialog>
                         <ManageEnrollmentDialogContent student={student} />
                       </ManageEnrollmentDialog>
-                      <Suspense fallback={<div>Loading...</div>}>
+                      <Suspense
+                        fallback={<div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />}
+                      >
                         <IfPermitted resource="student" action="update">
                           <EditStudentDialog student={student} />
                         </IfPermitted>
                       </Suspense>
-                      <Suspense fallback={<div>Loading...</div>}>
+                      <Suspense
+                        fallback={<div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />}
+                      >
                         <IfPermitted resource="student" action="delete">
                           <DeleteStudentAlert student={student} />
                         </IfPermitted>
